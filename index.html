@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Chúc Mừng Sinh Nhật Thái Khắc Kiên! 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #d0f4de 40%, #fff9c4 100%);
+            min-height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            color: #1a3c34;
+            text-align: center;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 620px;
+            padding: 40px 25px;
+            background: rgba(255,255,255,0.75);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            backdrop-filter: blur(12px);
+            margin: 40px 0;
+        }
+        
+        .cake { font-size: 7rem; margin: 15px 0 20px; animation: bounce 2.5s infinite ease-in-out; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        
+        h1 { font-size: 2.8rem; margin-bottom: 8px; color: #1a3c34; }
+        
+        .birthday-name {
+            font-size: 2.6rem; 
+            font-weight: 700;
+            color: #e63946;
+            margin-bottom: 10px;
+        }
+        
+        .birthday-date {
+            font-size: 1.4rem;
+            color: #e63946;
+            margin-bottom: 25px;
+        }
+        
+        p { 
+            font-size: 1.35rem; 
+            line-height: 1.7; 
+            margin: 18px 0;
+            color: #1f4a3f;
+        }
+        
+        button {
+            margin: 12px 8px;
+            padding: 16px 36px;
+            font-size: 1.3rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+            transition: all 0.3s;
+        }
+        
+        button:hover { transform: scale(1.08); background: #ff5252; }
+        
+        .music-btn {
+            background: #4ecdc4;
+            font-weight: 700;
+        }
+        
+        .slider-container {
+            margin: 25px 0;
+            background: rgba(255,255,255,0.6);
+            padding: 15px 20px;
+            border-radius: 20px;
+        }
+        
+        .slider-container label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #1a3c34;
+        }
+        
+        input[type="range"] { width: 100%; accent-color: #ff6b6b; }
+        
+        .value { font-size: 1.4rem; font-weight: 700; margin-top: 5px; color: #1a3c34; }
+        
+        #personalMessage {
+            margin-top: 30px;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            min-height: 140px;
+            color: #1f4a3f;
+            text-align: left;
+            padding: 20px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            display: none;
+            white-space: pre-wrap;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #e63946;
+            vertical-align: middle;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .credit {
+            margin-top: 40px;
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .music-note {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #e63946;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cake">🎂</div>
+        
+        <h1>Chúc mừng sinh nhật</h1>
+        <div class="birthday-name">Thái Khắc Kiên</div>
+        <div class="birthday-date">30 tháng 3 🎉</div>
+        
+        <p>Chúc bạn một tuổi mới tràn đầy niềm vui, sức khỏe dồi dào và mọi ước mơ đều thành hiện thực!</p>
+        
+        <div class="slider-container">
+            <label>💨 Trượt để điều chỉnh sức thổi nến (càng mạnh càng nhiều pháo giấy hơn)</label>
+            <input type="range" id="strengthSlider" min="1" max="10" value="5">
+            <div class="value" id="strengthValue">5</div>
+        </div>
+
+        <button onclick="blowCandle()">🎈 Thổi nến & Xem lời chúc đặc biệt</button>
+        <button onclick="toggleMusic()" class="music-btn" id="musicBtn">🎵 Bật nhạc mừng sinh nhật (Remix)</button>
+        
+        <div class="music-note">Nhấn nút trên để bật nhạc remix vui nhé!</div>
+        
+        <div id="personalMessage"></div>
+
+        <div class="credit">CR : Lê Văn Lương</div>
+    </div>
+
+    <!-- Nhạc nền -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/296/296-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Thanh kéo lên xuống trang -->
+    <div style="position: fixed; right: 20px; top: 50%; transform: translateY(-50%); height: 280px; writing-mode: vertical-rl; z-index: 100;">
+        <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%) rotate(-90deg); font-size: 0.95rem; color: #1a3c34; white-space: nowrap;">Kéo để lên/xuống trang ↑↓</div>
+        <input type="range" id="pageScrollSlider" min="0" max="100" value="50" orient="vertical">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        const strengthSlider = document.getElementById('strengthSlider');
+        const strengthValue = document.getElementById('strengthValue');
+        const messageDiv = document.getElementById('personalMessage');
+        const music = document.getElementById('birthdayMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        const personalText = `Kiên ơi, chúc mừng sinh nhật nhé!\n\nCảm ơn mày vì đã luôn ở bên tao suốt những năm qua, có vui có buồn đều có nhau. Mày là người bạn tuyệt vời nhất mà tao từng có.\n\nChúc mày tuổi mới sức khỏe dồi dào, vui vẻ mỗi ngày, tiền vào như nước, tình duyên suôn sẻ và mọi thứ mày muốn đều thành hiện thực.\n\nTao chúc thật lòng: mày sẽ ngày càng thành công và hạnh phúc hơn nữa. Yêu mày nhiều! ❤️`;
+
+        strengthSlider.addEventListener('input', () => {
+            strengthValue.textContent = strengthSlider.value;
+        });
+
+        function typeWriter(text, element, speed = 35) {
+            element.style.display = 'block';
+            element.innerHTML = '';
+            let i = 0;
+            const cursor = '<span class="cursor">|</span>';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML = text.substring(0, i + 1) + cursor;
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.innerHTML = text.replace(/\n/g, '<br>');
+                }
+            }
+            type();
+        }
+
+        function launchConfetti(intensity) {
+            const particleCount = Math.floor(70 + intensity * 40);
+            confetti({
+                particleCount: particleCount,
+                spread: 80 + intensity * 15,
+                origin: { y: 0.6 },
+                colors: ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4ecdc4', '#ff9ff3'],
+                ticks: 280,
+                gravity: 0.75
+            });
+        }
+
+        function blowCandle() {
+            const strength = parseInt(strengthSlider.value);
+            const intensity = strength / 4;
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => launchConfetti(intensity), i * 180);
+            }
+            typeWriter(personalText, messageDiv);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵 Bật nhạc mừng sinh nhật (Remix)';
+            } else {
+                music.play();
+                musicBtn.textContent = '🎵 Tắt nhạc';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        const scrollSlider = document.getElementById('pageScrollSlider');
+        scrollSlider.addEventListener('input', () => {
+            const percent = parseInt(scrollSlider.value);
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo({ top: (maxScroll * percent) / 100, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (maxScroll > 0) scrollSlider.value = Math.round((scrollTop / maxScroll) * 100);
+        });
+
+        window.onload = function() {
+            music.volume = 0.6;
+            musicBtn.textContent = '🎵 Bật nhạc mừng sinh nhật (Remix)';
+            
+            setTimeout(() => launchConfetti(0.5), 300);
+            setTimeout(() => launchConfetti(0.4), 800);
+        };
+    </script>
+</body>
+</html>
